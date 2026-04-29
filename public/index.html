@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Toko Online</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #f5f5f5;
+  text-align: center;
+}
+
+h1 {
+  background: black;
+  color: white;
+  padding: 15px;
+}
+
+.produk {
+  background: white;
+  margin: 20px;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+input {
+  padding: 10px;
+  margin: 5px;
+  width: 80%;
+}
+
+button {
+  padding: 10px 20px;
+  background: green;
+  color: white;
+  border: none;
+}
+</style>
+
+</head>
+<body>
+
+<h1>Banana Lumer ID</h1>
+
+<input type="text" id="nama" placeholder="Nama"><br>
+<input type="text" id="alamat" placeholder="Alamat"><br>
+
+<div class="produk">
+  <h3>Pisang lumer toping lengkap</h3>
+  <button onclick="order('pisang lumer toping lengkap')">Order</button>
+</div>
+
+<div class="produk">
+  <h3>pisang lumer biasa</h3>
+  <button onclick="order('pisang lumer biasa')">Order</button>
+</div>
+
+<script>
+async function order(produk) {
+  let nama = document.getElementById("nama").value;
+  let alamat = document.getElementById("alamat").value;
+
+  if (!nama || !alamat) {
+    alert("Isi data dulu!");
+    return;
+  }
+
+  let res = await fetch("/order", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ nama, alamat, produk })
+  });
+
+  let hasil = await res.json();
+
+  // buka WhatsApp
+  window.open(hasil.url, "_blank");
+}
+</script>
+
+</body>
+</html>
